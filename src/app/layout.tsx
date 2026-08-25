@@ -51,12 +51,24 @@ export const metadata: Metadata = {
     siteName: "CEO WEB",
     locale: "ru_RU",
     type: "website",
+    images: [
+      {
+        url: withBasePath("/brand/logo.png"),
+        width: 1254,
+        height: 1254,
+        alt: "CEO WEB",
+      },
+    ],
   },
   alternates: {
     canonical: "/",
   },
   icons: {
-    icon: withBasePath("/favicon.svg"),
+    icon: [
+      { url: withBasePath("/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: withBasePath("/icon-512.png"), sizes: "512x512", type: "image/png" },
+    ],
+    apple: withBasePath("/apple-touch-icon.png"),
   },
 };
 

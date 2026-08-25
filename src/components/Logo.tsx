@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import clsx from "clsx";
+import { withBasePath } from "@/lib/basePath";
 
 export function Logo({ className, mark = false }: { className?: string; mark?: boolean }) {
   return (
@@ -11,8 +13,15 @@ export function Logo({ className, mark = false }: { className?: string; mark?: b
       )}
       aria-label="CEO WEB — на главную"
     >
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] bg-ink font-display text-[13px] font-extrabold leading-none text-bg">
-        CW
+      <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-[7px]">
+        <Image
+          src={withBasePath("/brand/logo.png")}
+          alt="CEO WEB"
+          fill
+          sizes="32px"
+          className="object-cover"
+          priority
+        />
       </span>
       {!mark && (
         <span className="flex flex-col leading-none">
